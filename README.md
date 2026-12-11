@@ -14,7 +14,7 @@ Instantly save WebP, AVIF, PNG, and JPG images as 100% quality JPG or PNG withou
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the extracted `Save-Directly-as` folder.
--- OR
+- OR
 You can also install it using a .crx file, but it is quite cumbersome and not recommended.
 1. Copy the ID code from the extension's details. (prbly: `alcpfigjmgaoghpkacegnndoolmkclii`)
 2. reg add "HKLM\SOFTWARE\Policies\Google\Chrome\ExtensionInstallAllowlist" /v "1" /t REG_SZ /d "PASTE_EXTENSION_ID_HERE" /f
