@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save Directly as</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Save Directly as</h1>
+          <span class="subtitle" data-i18n="subtitle">Instant JPG/PNG Converter</span>
+        </div>
+      </div>
+      <button type="button" id="headerLangBtn" class="header-flag-btn" title="Language">
+        <span id="headerFlagIcon"></span>
+        <span id="headerLangCode">EN</span>
+      </button>
+    </header>
+
+    <!-- 4 Navigation Tabs: Formats | Misc | Saves | Settings -->
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="formats" data-i18n="tabFormats">Formats</button>
+      <button type="button" class="tab-btn" data-tab="misc" data-i18n="tabMisc">Misc</button>
+      <button type="button" class="tab-btn" data-tab="saves">
+        <span data-i18n="tabSaves">Saves</span>
+        <span class="tab-count" id="historyCount">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">Settings</button>
+    </nav>
+
+    <!-- TAB 1: FORMATS -->
+    <main id="tab-formats" class="tab-panel active">
+      <!-- SAVE AS MENU FORMAT -->
+      <div class="card">
+        <div class="card-title" data-i18n="secFormats">SAVE AS MENU FORMAT</div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="lblJpg">Save as JPG</span>
+            <span class="setting-desc" data-i18n="descJpg">Best for photos &amp; WebP</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enableJpg" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="lblPng">Save as PNG</span>
+            <span class="setting-desc" data-i18n="descPng">Keeps transparency &amp; sharp edges</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enablePng" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-row" id="autoRow">
+          <div class="setting-info">
+            <div class="title-with-badge">
+              <span class="setting-name" data-i18n="lblAuto">Smart Auto-Select</span>
+              <span class="mini-badge">SMART</span>
+            </div>
+            <span class="setting-desc" data-i18n="descAuto">Auto-picks PNG or JPG (Single menu)</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoMode" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- OUTPUT & FOLDER -->
+      <div class="card">
+        <div class="card-title" data-i18n="secOutput">OUTPUT &amp; FOLDER</div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="setting-name" data-i18n="lblQuality">JPG Quality</span>
+            <span class="quality-pill" id="qualityVal">100%</span>
+          </div>
+          <input type="range" id="jpgQuality" min="70" max="100" step="1" value="100" />
+        </div>
+
+        <div class="input-grid">
+          <div class="field">
+            <label for="subfolderInput" data-i18n="lblSubfolder">Subfolder</label>
+            <input type="text" id="subfolderInput" placeholder="e.g. SavedImages" maxlength="40" />
+          </div>
+          <div class="field">
+            <label for="namingSelect" data-i18n="lblNaming">Filename</label>
+            <select id="namingSelect">
+              <option value="original" data-i18n="optOrig">Original</option>
+              <option value="domain" data-i18n="optDomain">Site + Name</option>
+              <option value="timestamp" data-i18n="optTime">Date + Name</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: MISC -->
+    <section id="tab-misc" class="tab-panel">
+      <div class="card">
+        <div class="card-title" data-i18n="secFeatures">FEATURES</div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="lblBypass">Bypass Right-Click Locks</span>
+            <span class="setting-desc" data-i18n="descBypass">Works on protected images</span>
+          </div>
+          <label class="switch small">
+            <input type="checkbox" id="bypassRightClick" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="lblHdUpgrade">Full Res HQ (Only for Steam)</span>
+            <span class="setting-desc" data-i18n="descHdUpgrade">Loads full-size Steam avatars (_full)</span>
+          </div>
+          <label class="switch small">
+            <input type="checkbox" id="upgradeHdUrls" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="lblHoverBtn">Hover Quick-Save Button</span>
+            <span class="setting-desc" data-i18n="descHoverBtn">One-click download badge on hover</span>
+          </div>
+          <label class="switch small">
+            <input type="checkbox" id="hoverQuickBtn" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name" data-i18n="lblToast">Toast Notification</span>
+            <span class="setting-desc" data-i18n="descToast">Shows format &amp; size after saving</span>
+          </div>
+          <label class="switch small">
+            <input type="checkbox" id="showToast" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SAVES (Stats bar at top above SAVED FILES) -->
+    <section id="tab-saves" class="tab-panel">
+      <section class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statTotal">SAVED</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statWebp">WEBP CONVERTED</span>
+          <span class="stat-value accent" id="statWebp">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statShortcut">CURRENT SHORTCUT</span>
+          <span class="stat-value mono" id="statShortcutVal">Ctrl+Q</span>
+        </div>
+      </section>
+
+      <div class="card history-card">
+        <div class="history-header">
+          <span class="card-title" style="margin:0;" data-i18n="recentTitle">SAVED FILES</span>
+          <button type="button" id="clearHistoryBtn" class="clear-btn" data-i18n="clearBtn">Clear</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-state" data-i18n="emptyHistory">No saved images yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <!-- Language Selection Card -->
+      <div class="card">
+        <div class="card-title" data-i18n="secLang">LANGUAGE</div>
+        <div class="lang-grid" id="langGrid">
+          <button type="button" class="lang-option active" data-lang="en">
+            <span class="flag-wrap" data-flag="en"></span>
+            <div class="lang-meta">
+              <span class="lang-name">English</span>
+              <span class="lang-sub">Default</span>
+            </div>
+          </button>
+
+          <button type="button" class="lang-option" data-lang="tr">
+            <span class="flag-wrap" data-flag="tr"></span>
+            <div class="lang-meta">
+              <span class="lang-name">Türkçe</span>
+              <span class="lang-sub">Turkish</span>
+            </div>
+          </button>
+
+          <button type="button" class="lang-option" data-lang="es">
+            <span class="flag-wrap" data-flag="es"></span>
+            <div class="lang-meta">
+              <span class="lang-name">Español</span>
+              <span class="lang-sub">Spanish</span>
+            </div>
+          </button>
+
+          <button type="button" class="lang-option" data-lang="ru">
+            <span class="flag-wrap" data-flag="ru"></span>
+            <div class="lang-meta">
+              <span class="lang-name">Русский</span>
+              <span class="lang-sub">Russian</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Keyboard Shortcut Card -->
+      <div class="card">
+        <div class="card-title" data-i18n="secShortcut">QUICK-SAVE SHORTCUT</div>
+        <div class="shortcut-desc" data-i18n="descShortcut">
+          Hover an image and press shortcut. Chrome defaults are blocked.
+        </div>
+
+        <div class="shortcut-box">
+          <button type="button" id="shortcutCaptureBtn" class="shortcut-capture-btn" title="Click and press new shortcut">
+            <span id="shortcutDisplay">Ctrl+Q</span>
+          </button>
+          <button type="button" id="shortcutResetBtn" class="shortcut-reset-btn" data-i18n="btnResetShortcut">Reset</button>
+        </div>
+
+        <div id="shortcutHint" class="shortcut-hint-text" data-i18n="hintClickRecord">
+          Click box above and press keys (e.g. Ctrl+Q)
+        </div>
+
+        <div id="shortcutError" class="shortcut-error hidden"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="saveToast" class="save-indicator"></span>
+      <span class="version-tag">v1.0 • akiyorm</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
