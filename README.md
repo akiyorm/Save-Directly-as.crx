@@ -5,7 +5,7 @@ Instantly save WebP, AVIF, PNG, and JPG images as 100% quality JPG or PNG withou
 ## Features
 - **Clean 4-Page Layout:** `Formats` | `Misc` | `Saves` | `Settings` — compact and scrollbar-free.
 - **Multi-Language Support:** Includes SVG flags for **English** (UK flag), **Türkçe**, **Español**, and **Русский**.
-- **Clean Context Menu Labels:** `Save directly as JPG`, `Save directly as PNG`, `Save directly as JPG/PNG`, or `Save directly as...` -> `JPG` / `PNG`.
+- **Clean Context Menu Labels:** `Save directly as JPG/PNG`, or `Save directly as...` -> `JPG` / `PNG`.
 - **Customizable Quick-Save Shortcut:** Defaults to `Ctrl+Q` and lets you record a custom shortcut in Settings while blocking default Chrome shortcuts.
 - **Full Res HQ (Only for Steam):** Upgrades Steam avatar URLs to `_full` resolution.
 
