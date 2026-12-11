@@ -1,6 +1,6 @@
 # Save Directly as v1.0 — Chrome Extension (Manifest V3)
 
-Instantly save WebP, AVIF, PNG, and JPG images as 100% quality JPG or PNG without opening a save dialog (`saveAs: false`).
+Instantly save WebP, AVIF, PNG, and JPG images as 100% quality JPG or PNG without opening a save dialog
 
 ## Features
 - **Clean 4-Page Layout:** `Formats` | `Misc` | `Saves` | `Settings` — compact and scrollbar-free.
